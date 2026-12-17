@@ -1,0 +1,1 @@
+Fonts: Geist and Geist Mono by Vercel, SIL Open Font License 1.1 (fonts/OFL-Geist.txt).

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Miškić · Web scrapers and data APIs</title>
+<meta name="description" content="Scrapers that turn public websites into clean JSON, CSV or Excel. No login, no proxies to manage. Pay only for the results you get.">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="#scrapers">Scrapers</a>
+    <a href="#how">How it works</a>
+    <a href="#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><i></i>Scrapers · Data APIs · On Apify</span>
+  <h1>Web data, ready to use.</h1>
+  <p class="sub">Scrapers that turn public websites into clean JSON, CSV or Excel. No login, no proxies to manage, and you pay only for the results you get.</p>
+  <div class="cta">
+    <a class="btn primary" href="#scrapers">Browse scrapers</a>
+    <a class="btn" href="#custom">Request a custom scraper</a>
+  </div>
+  <div class="stats">
+    <div><b id="count">–</b><span>scrapers</span></div>
+    <div><b>Per result</b><span>no monthly fee</span></div>
+    <div><b>0 setup</b><span>no login or proxies</span></div>
+    <div><b>API · MCP</b><span>schedules and integrations</span></div>
+  </div>
+</div></header>
+
+<section id="scrapers"><div class="wrap">
+  <div class="label">01 / Scrapers</div>
+  <h2>Pick a source. Get rows.</h2>
+  <p class="lede">Every scraper runs on Apify. Start it from the console, the API, a schedule, or an AI agent.</p>
+  <div class="controls">
+    <input id="q" class="search" type="search" placeholder="Search: amazon, reviews, jobs…" aria-label="Search scrapers">
+    <div class="chips" id="cats"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="label">02 / How it works</div>
+  <h2>From a list of links to a dataset.</h2>
+  <p class="lede">The input you already use with another scraper usually works as is.</p>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Paste your input</h3><p>Product links, IDs or search terms. Set how many results you want and any filters.</p></div>
+    <div class="step"><div class="n">02</div><h3>Run it your way</h3><p>Click Start in the Apify console, call the API, put it on a schedule, or let an AI agent run it through MCP.</p></div>
+    <div class="step"><div class="n">03</div><h3>Get clean data</h3><p>Download JSON, CSV or Excel, or send it to Google Sheets, Slack, Make, Zapier or n8n.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label">03 / Why these scrapers</div>
+  <h2>Built to be cheap to run and easy to switch to.</h2>
+  <p class="lede">Each scraper starts from what users of the market leader already have, then adds what they asked for.</p>
+  <div class="features">
+    <div class="feature"><h3>Pay per result</h3><p>You pay for the rows you receive, plus a small fee per run. Set a spending cap per run and it stops there.</p></div>
+    <div class="feature"><h3>Switch without rewriting</h3><p>Scrapers accept the input format of the most used scraper in their niche. Change the Actor ID and run.</p></div>
+    <div class="feature"><h3>Only what is new</h3><p>Monitoring mode remembers what you already have and returns only new items on the next run.</p></div>
+    <div class="feature"><h3>Ready for AI agents</h3><p>Claude, ChatGPT and Cursor can find and run every scraper through the Apify MCP server.</p></div>
+  </div>
+</div></section>
+
+<section id="custom"><div class="wrap">
+  <div class="custom">
+    <div class="label">04 / Custom builds</div>
+    <h2>Need a site that is not listed?</h2>
+    <p>I build custom scrapers and data feeds. Send the website and the fields you need, and I will reply with a price and a delivery date.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vnmskc@gmail.com?subject=Custom%20scraper">vnmskc@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="sp">© 2026 Ivan Miškić</span>
+  <a href="https://apify.com/miskic">Apify</a>
+  <a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a>
+  <a href="https://github.com/ivanmiskicc">GitHub</a>
+  <a href="resume.html">Resume</a>
+  <a href="mailto:vnmskc@gmail.com">vnmskc@gmail.com</a>
+</div></footer>
+
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const priceHtml = (p) => { const [a, b] = String(p).split(' / '); return b ? `${esc(a)} <small>/ ${esc(b)}</small>` : esc(p); };
+fetch('catalog.json').then((r) => r.json()).then(({ items }) => {
+  document.getElementById('count').textContent = items.length;
+  const cats = ['all', ...new Set(items.map((i) => i.category))];
+  let cat = 'all';
+  const chips = document.getElementById('cats');
+  const drawChips = () => { chips.innerHTML = cats.map((c) => `<button class="chip${c === cat ? ' on' : ''}" data-c="${esc(c)}">${esc(c === 'all' ? 'All' : c)}</button>`).join(''); };
+  chips.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; drawChips(); render(); });
+  const render = () => {
+    const q = document.getElementById('q').value.toLowerCase().trim();
+    const shown = items.filter((i) => (cat === 'all' || i.category === cat) && (!q || `${i.title} ${i.summary} ${i.category} ${i.outputs.join(' ')}`.toLowerCase().includes(q)));
+    document.getElementById('grid').innerHTML = shown.map((i) => `
+      <article class="card">
+        <div class="top">
+          <img src="${esc(i.icon)}" alt="" width="44" height="44">
+          <div><h3><a href="${esc(i.link)}">${esc(i.title)}</a></h3><div class="cat">${esc(i.category)}</div></div>
+        </div>
+        <p>${esc(i.summary)}</p>
+        <div class="fields">${i.outputs.map((o) => `<span>${esc(o)}</span>`).join('')}</div>
+        ${i.replaces.map((r) => `<a class="switch" href="${esc(r.page)}">Switching from ${esc(r.actor)} →</a>`).join('')}
+        <div class="foot">
+          <span class="price">${priceHtml(i.price)}</span>
+          ${i.status === 'live' ? `<a class="btn small primary" href="${esc(i.link)}">Open on Apify</a>` : '<span class="badge">Coming soon</span>'}
+        </div>
+      </article>`).join('') || '<p class="empty">No scraper matches. Need one? Email vnmskc@gmail.com.</p>';
+  };
+  document.getElementById('q').addEventListener('input', render);
+  drawChips(); render();
+});
+document.addEventListener('pointermove', (e) => {
+  const card = e.target.closest?.('.card'); if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--x', `${e.clientX - r.left}px`); card.style.setProperty('--y', `${e.clientY - r.top}px`);
+});
+</script>
+</body>
+</html>

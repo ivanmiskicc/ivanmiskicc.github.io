@@ -1,0 +1,26 @@
+{
+  "amazon-reviews-scraper": {
+    "category": "e-commerce",
+    "unit": "reviews",
+    "summary": "Amazon.com reviews with rating, text, date and verified purchase, plus product title, rating, price and total review count on every row.",
+    "outputs": [
+      "rating",
+      "title",
+      "text",
+      "date",
+      "country",
+      "verified",
+      "product title",
+      "product rating",
+      "total reviews",
+      "price"
+    ],
+    "icon": "icons/amazon-reviews.png",
+    "replaces": [
+      {
+        "actor": "junglee/amazon-reviews-scraper",
+        "page": "switch-from-junglee-amazon-reviews.html"
+      }
+    ]
+  }
+}

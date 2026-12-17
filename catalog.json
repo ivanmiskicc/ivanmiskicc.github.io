@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-17T22:32:24.651Z",
+  "count": 1,
+  "items": [
+    {
+      "id": "amazon-reviews-scraper",
+      "title": "Amazon Reviews Scraper",
+      "category": "e-commerce",
+      "summary": "Amazon.com reviews with rating, text, date and verified purchase, plus product title, rating, price and total review count on every row.",
+      "outputs": [
+        "rating",
+        "title",
+        "text",
+        "date",
+        "country",
+        "verified",
+        "product title",
+        "product rating",
+        "total reviews",
+        "price"
+      ],
+      "price": "$0.80 / 1,000 reviews",
+      "icon": "icons/amazon-reviews.png",
+      "link": "https://apify.com/miskic/amazon-reviews-scraper",
+      "replaces": [
+        {
+          "actor": "junglee/amazon-reviews-scraper",
+          "page": "switch-from-junglee-amazon-reviews.html"
+        }
+      ],
+      "status": "live",
+      "users30": 0,
+      "rating": 0
+    }
+  ]
+}
