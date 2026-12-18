@@ -1,6 +1,6 @@
 {
   "amazon-reviews-scraper": {
-    "category": "e-commerce",
+    "category": "reviews",
     "unit": "reviews",
     "summary": "Amazon.com reviews with rating, text, date and verified purchase, plus product title, rating, price and total review count on every row.",
     "outputs": [
@@ -22,5 +22,106 @@
         "page": "switch-from-junglee-amazon-reviews.html"
       }
     ]
+  },
+  "reddit-scraper": {
+    "category": "social media",
+    "unit": "posts",
+    "summary": "Reddit posts from searches and subreddits: title, text, author, score, comments, date, flair and link. Same input as the popular Reddit scrapers.",
+    "outputs": [
+      "title",
+      "text",
+      "author",
+      "subreddit",
+      "score",
+      "comments",
+      "date",
+      "flair",
+      "link"
+    ],
+    "icon": "icons/reddit-scraper.png",
+    "replaces": []
+  },
+  "google-maps-scraper": {
+    "category": "leads",
+    "unit": "places",
+    "summary": "Google Maps places with phone, website, rating, review count, opening hours and coordinates. Same input as the leading Google Maps scraper.",
+    "outputs": [
+      "name",
+      "category",
+      "address",
+      "phone",
+      "website",
+      "rating",
+      "reviews count",
+      "hours",
+      "coordinates"
+    ],
+    "icon": "icons/google-maps-scraper.png",
+    "replaces": []
+  },
+  "google-maps-reviews-scraper": {
+    "category": "reviews",
+    "unit": "reviews",
+    "summary": "Google Maps reviews by Place ID or place URL: rating, full text, date, likes and the owner's response.",
+    "outputs": [
+      "rating",
+      "text",
+      "date",
+      "likes",
+      "owner response",
+      "place"
+    ],
+    "icon": "icons/google-maps-reviews-scraper.png",
+    "replaces": []
+  },
+  "instagram-posts-scraper": {
+    "category": "social media",
+    "unit": "posts",
+    "summary": "Posts and reels of public Instagram profiles: caption, hashtags, likes, comments, plays, date and links.",
+    "outputs": [
+      "type",
+      "caption",
+      "hashtags",
+      "likes",
+      "comments",
+      "plays",
+      "date",
+      "link"
+    ],
+    "icon": "icons/instagram-posts-scraper.png",
+    "replaces": []
+  },
+  "tiktok-scraper": {
+    "category": "social media",
+    "unit": "videos",
+    "summary": "TikTok videos from profiles, search terms and hashtags: plays, likes, comments, shares, saves, author and sound.",
+    "outputs": [
+      "text",
+      "hashtags",
+      "plays",
+      "likes",
+      "comments",
+      "shares",
+      "saves",
+      "author"
+    ],
+    "icon": "icons/tiktok-scraper.png",
+    "replaces": []
+  },
+  "youtube-scraper": {
+    "category": "social media",
+    "unit": "videos",
+    "summary": "YouTube videos and Shorts from search terms and channels: views, likes, comments, duration, publish date and channel.",
+    "outputs": [
+      "title",
+      "views",
+      "likes",
+      "comments",
+      "duration",
+      "published",
+      "channel"
+    ],
+    "icon": "icons/youtube-scraper.png",
+    "replaces": []
   }
 }

@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-17T22:32:24.651Z",
-  "count": 1,
+  "updatedAt": "2026-12-18T10:40:55.871Z",
+  "count": 5,
   "items": [
     {
       "id": "amazon-reviews-scraper",
       "title": "Amazon Reviews Scraper",
-      "category": "e-commerce",
+      "category": "reviews",
       "summary": "Amazon.com reviews with rating, text, date and verified purchase, plus product title, rating, price and total review count on every row.",
       "outputs": [
         "rating",
@@ -28,6 +28,98 @@
           "page": "switch-from-junglee-amazon-reviews.html"
         }
       ],
+      "status": "live",
+      "users30": 0,
+      "rating": 0
+    },
+    {
+      "id": "google-maps-reviews-scraper",
+      "title": "Google Maps Reviews Scraper API",
+      "category": "reviews",
+      "summary": "Google Maps reviews by Place ID or place URL: rating, full text, date, likes and the owner's response.",
+      "outputs": [
+        "rating",
+        "text",
+        "date",
+        "likes",
+        "owner response",
+        "place"
+      ],
+      "price": "$0.25 / 1,000 reviews",
+      "icon": "icons/google-maps-reviews-scraper.png",
+      "link": "https://apify.com/miskic/google-maps-reviews-scraper",
+      "replaces": [],
+      "status": "live",
+      "users30": 0,
+      "rating": 0
+    },
+    {
+      "id": "google-maps-scraper",
+      "title": "Google Maps Scraper API",
+      "category": "leads",
+      "summary": "Google Maps places with phone, website, rating, review count, opening hours and coordinates. Same input as the leading Google Maps scraper.",
+      "outputs": [
+        "name",
+        "category",
+        "address",
+        "phone",
+        "website",
+        "rating",
+        "reviews count",
+        "hours",
+        "coordinates"
+      ],
+      "price": "$1.50 / 1,000 places",
+      "icon": "icons/google-maps-scraper.png",
+      "link": "https://apify.com/miskic/google-maps-scraper",
+      "replaces": [],
+      "status": "live",
+      "users30": 0,
+      "rating": 0
+    },
+    {
+      "id": "instagram-posts-scraper",
+      "title": "Instagram Posts Scraper API",
+      "category": "social media",
+      "summary": "Posts and reels of public Instagram profiles: caption, hashtags, likes, comments, plays, date and links.",
+      "outputs": [
+        "type",
+        "caption",
+        "hashtags",
+        "likes",
+        "comments",
+        "plays",
+        "date",
+        "link"
+      ],
+      "price": "$0.90 / 1,000 posts",
+      "icon": "icons/instagram-posts-scraper.png",
+      "link": "https://apify.com/miskic/instagram-posts-scraper",
+      "replaces": [],
+      "status": "live",
+      "users30": 0,
+      "rating": 0
+    },
+    {
+      "id": "reddit-scraper",
+      "title": "Reddit Scraper API",
+      "category": "social media",
+      "summary": "Reddit posts from searches and subreddits: title, text, author, score, comments, date, flair and link. Same input as the popular Reddit scrapers.",
+      "outputs": [
+        "title",
+        "text",
+        "author",
+        "subreddit",
+        "score",
+        "comments",
+        "date",
+        "flair",
+        "link"
+      ],
+      "price": "$0.50 / 1,000 posts",
+      "icon": "icons/reddit-scraper.png",
+      "link": "https://apify.com/miskic/reddit-scraper",
+      "replaces": [],
       "status": "live",
       "users30": 0,
       "rating": 0
