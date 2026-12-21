@@ -9,6 +9,7 @@
    - MCP: `https://mcp.apify.com?tools=miskic/amazon-reviews-scraper`
    - Price (Starter): $0.45 / 1,000 reviews (vs $5.00 market leader), $0.00045/product, optional keyword search add-on $0.045/search.
    - Features: Product URLs, ASINs, keyword-to-reviews search (`searchQueries`), rating/date/keyword/`variantFilter`/`excludeVine` filters, `variant`, `helpfulVotes`, `vine`, `reviewId`, `reviewUrl`, full product metadata on every row, `productRows` diagnosis rows, `onlyNewReviews` monitoring. Drop-in input compatible with `junglee/amazon-reviews-scraper`.
+   - Examples & n8n workflow: https://github.com/ivanmiskicc/amazon-reviews-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-junglee-amazon-reviews.html
 
 2. **Google Maps Scraper API** (`miskic/google-maps-scraper`)
@@ -30,6 +31,7 @@
    - MCP: `https://mcp.apify.com?tools=miskic/instagram-posts-scraper`
    - Price (Starter): $0.44 / 1,000 posts (vs $1.50–$2.30 market leaders); Reel transcripts add-on $6.50/1,000 spoken reels ($0 silent); Profile stats & engagement rate add-on $3.00/1,000 profiles.
    - Features: All-in-one public profiles, single post/reel links, hashtags (`hashtags`), keyword reel search (`searchQueries`), Instagram location pages (`locations`), coauthors, `ownerId`, `locationId`, `locationFacebookPlacesId`, Reel speech-to-text transcripts with timestamps, profile stats (`followersCount`, `isProfessional`, `fbid`, `hasWhatsAppLink`, `engagementRate`), `onlyNew` monitoring.
+   - Examples & n8n workflow: https://github.com/ivanmiskicc/instagram-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-apify-instagram-scraper.html
 
 5. **Reddit Scraper API** (`miskic/reddit-scraper`)
@@ -37,6 +39,7 @@
    - MCP: `https://mcp.apify.com?tools=miskic/reddit-scraper`
    - Price (Starter): $0.90 / 1,000 posts, $0.30 / 1,000 comments (vs $1.53–$3.50 market leaders).
    - Features: Reddit-wide search, search inside one subreddit, subreddit feeds, user profiles, single post links (full comment threads), `excludeAuthors` (bots/AutoModerator), `authors`, `flairs`, `excludeFlairs`, `minScore`, `minComments`, relative date cutoffs, `onlyNew` monitoring. Drop-in input compatible with `trudax/reddit-scraper-lite`, `automation-lab` and `harshmaur`.
+   - Examples & n8n workflow: https://github.com/ivanmiskicc/reddit-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-trudax-reddit-scraper.html
 
 ## Contact & Custom Scrapers
