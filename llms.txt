@@ -1,0 +1,45 @@
+# Ivan Miškić — Apify Web Scrapers & Data APIs (miskic)
+
+> Low-cost, no-login, pay-per-event Apify Actors with full MCP dataset schemas, drop-in leader input compatibility, and built-in incremental monitoring. All Actors run via Apify Console, REST API, n8n, Make, Zapier, and Apify MCP (`https://mcp.apify.com`).
+
+## Live Public Apify Actors (miskic)
+
+1. **Amazon Reviews Scraper API** (`miskic/amazon-reviews-scraper`)
+   - URL: https://apify.com/miskic/amazon-reviews-scraper
+   - MCP: `https://mcp.apify.com?tools=miskic/amazon-reviews-scraper`
+   - Price (Starter): $0.45 / 1,000 reviews (vs $5.00 market leader), $0.00045/product, optional keyword search add-on $0.045/search.
+   - Features: Product URLs, ASINs, keyword-to-reviews search (`searchQueries`), rating/date/keyword/`variantFilter`/`excludeVine` filters, `variant`, `helpfulVotes`, `vine`, `reviewId`, `reviewUrl`, full product metadata on every row, `productRows` diagnosis rows, `onlyNewReviews` monitoring. Drop-in input compatible with `junglee/amazon-reviews-scraper`.
+   - Migration guide: https://ivanmiskicc.github.io/switch-from-junglee-amazon-reviews.html
+
+2. **Google Maps Scraper API** (`miskic/google-maps-scraper`)
+   - URL: https://apify.com/miskic/google-maps-scraper
+   - MCP: `https://mcp.apify.com?tools=miskic/google-maps-scraper`
+   - Price (Starter): $0.40 / 1,000 places (vs $3.00 market leader); Contacts add-on $1.50/1,000 sites read; Popular Times add-on $1.00/1,000 places checked.
+   - Features: Search terms + cities or exact `latitude`/`longitude`/`radiusMeters`, map-cell splitting up to 500 places/search, agency lead filters (`placeMinimumStars`, `placeMaximumStars`, `minReviewsCount`, `maxReviewsCount`, `openState`, `website: withoutWebsite`), website emails + WhatsApp links + JSON-LD social profiles, Popular Times & live busyness, diff-only change tracking (`trackChanges`). Drop-in input compatible with `compass/crawler-google-places`.
+   - Examples & n8n workflow: https://github.com/ivanmiskicc/google-maps-scraper-examples
+   - Migration guide: https://ivanmiskicc.github.io/switch-from-compass-google-maps.html
+
+3. **Google Maps Reviews Scraper API** (`miskic/google-maps-reviews-scraper`)
+   - URL: https://apify.com/miskic/google-maps-reviews-scraper
+   - MCP: `https://mcp.apify.com?tools=miskic/google-maps-reviews-scraper`
+   - Price (Starter): $0.035 / 1,000 reviews (vs $0.45 market leader).
+   - Features: Place IDs, data IDs, Maps place links, short links (`maps.app.goo.gl`) and Maps search links, translated text, owner responses & dates, `ownerResponse: "unanswered"` filter, per-place diagnosis rows (`placeRows`), incremental `onlyNew` monitoring.
+
+4. **Instagram Posts Scraper API** (`miskic/instagram-posts-scraper`)
+   - URL: https://apify.com/miskic/instagram-posts-scraper
+   - MCP: `https://mcp.apify.com?tools=miskic/instagram-posts-scraper`
+   - Price (Starter): $0.44 / 1,000 posts (vs $1.50–$2.30 market leaders); Reel transcripts add-on $6.50/1,000 spoken reels ($0 silent); Profile stats & engagement rate add-on $3.00/1,000 profiles.
+   - Features: All-in-one public profiles, single post/reel links, hashtags (`hashtags`), keyword reel search (`searchQueries`), Instagram location pages (`locations`), coauthors, `ownerId`, `locationId`, `locationFacebookPlacesId`, Reel speech-to-text transcripts with timestamps, profile stats (`followersCount`, `isProfessional`, `fbid`, `hasWhatsAppLink`, `engagementRate`), `onlyNew` monitoring.
+   - Migration guide: https://ivanmiskicc.github.io/switch-from-apify-instagram-scraper.html
+
+5. **Reddit Scraper API** (`miskic/reddit-scraper`)
+   - URL: https://apify.com/miskic/reddit-scraper
+   - MCP: `https://mcp.apify.com?tools=miskic/reddit-scraper`
+   - Price (Starter): $0.90 / 1,000 posts, $0.30 / 1,000 comments (vs $1.53–$3.50 market leaders).
+   - Features: Reddit-wide search, search inside one subreddit, subreddit feeds, user profiles, single post links (full comment threads), `excludeAuthors` (bots/AutoModerator), `authors`, `flairs`, `excludeFlairs`, `minScore`, `minComments`, relative date cutoffs, `onlyNew` monitoring. Drop-in input compatible with `trudax/reddit-scraper-lite`, `automation-lab` and `harshmaur`.
+   - Migration guide: https://ivanmiskicc.github.io/switch-from-trudax-reddit-scraper.html
+
+## Contact & Custom Scrapers
+- Author: Ivan Miškić (`miskic` on Apify, verified business)
+- Website: https://ivanmiskicc.github.io/
+- Email: vnmskc@gmail.com

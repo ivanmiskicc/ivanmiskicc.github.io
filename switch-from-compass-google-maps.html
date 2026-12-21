@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from compass Google Maps Scraper ($0.40/1K vs $3.00/1K)</title>
+<meta name="description" content="Move from compass/crawler-google-places to miskic/google-maps-scraper: same input schema, $0.40/1K places, website emails + WhatsApp + JSON-LD socials, Popular Times, lat/lng radius and change tracking.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-compass-google-maps.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from compass Google Maps Scraper</h1>
+<p>Change the Actor ID from <code>compass/crawler-google-places</code> to <code>miskic/google-maps-scraper</code> and keep your existing input fields.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>compass/crawler-google-places</th><th>miskic/google-maps-scraper</th></tr>
+<tr><td>Price per 1,000 places (Starter)</td><td>$3.00</td><td><strong>$0.40</strong></td></tr>
+<tr><td>Website emails, WhatsApp &amp; JSON-LD socials</td><td>Add-on ($2.00/1K)</td><td><strong>Add-on ($1.50/1K)</strong></td></tr>
+<tr><td>Popular Times &amp; live busyness</td><td>Extra / higher compute</td><td><strong>Add-on ($1.00/1K)</strong></td></tr>
+<tr><td>Exact <code>latitude</code>, <code>longitude</code> &amp; <code>radiusMeters</code> filter</td><td>Complex GeoJSON</td><td><strong>3 simple fields</strong></td></tr>
+<tr><td>Agency lead filters (<code>placeMaximumStars</code>, <code>maxReviewsCount</code>, <code>withoutWebsite</code>)</td><td>Limited</td><td><strong>Included</strong></td></tr>
+<tr><td>Diff-only change tracking (<code>trackChanges: true</code>)</td><td>No</td><td><strong>Yes ($0 for unchanged places)</strong></td></tr>
+</table>
+
+<h2>Drop-in input example</h2>
+<pre>{
+  "searchStringsArray": ["dentist"],
+  "locationQuery": "Zagreb, Croatia",
+  "maxCrawledPlacesPerSearch": 200,
+  "scrapeContacts": true,
+  "includePopularTimes": true,
+  "trackChanges": true,
+  "monitorName": "zagreb-dentists"
+}</pre>
+<p>Need exact radius targeting? Pass <code>"latitude": 45.815, "longitude": 15.982, "radiusMeters": 3000</code> and places outside the circle are filtered automatically.</p>
+
+<h2>Field mapping</h2>
+<table>
+<tr><th>compass field</th><th>miskic field</th></tr>
+<tr><td><code>categoryName</code></td><td><code>category</code></td></tr>
+<tr><td><code>totalScore</code></td><td><code>rating</code></td></tr>
+<tr><td><code>location.lat</code>, <code>location.lng</code></td><td><code>latitude</code>, <code>longitude</code></td></tr>
+<tr><td><code>fid</code></td><td><code>dataId</code></td></tr>
+<tr><td><code>price</code></td><td><code>priceLevel</code></td></tr>
+<tr><td>(none)</td><td><code>whatsapps</code>, <code>popularTimes</code>, <code>liveBusyness</code>, <code>typicalTimeSpent</code>, <code>changeType</code>, <code>changes</code></td></tr>
+</table>
+
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/google-maps-scraper">Try Google Maps Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

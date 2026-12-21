@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switching from junglee Amazon Reviews Scraper without rewriting your input</title>
-<meta name="description" content="Move from junglee/amazon-reviews-scraper to Amazon Reviews Scraper by miskic: same input, $0.45 per 1,000 reviews instead of $5, product details on every row.">
+<meta name="description" content="Move from junglee/amazon-reviews-scraper to Amazon Reviews Scraper by miskic: same input, $0.45/1K instead of $5, variant & Vine filters, helpful votes, diagnosis rows and product details on every row.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-junglee-amazon-reviews.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -29,7 +30,9 @@
 <table>
 <tr><th></th><th>junglee</th><th>miskic</th></tr>
 <tr><td>Price per 1,000 reviews (Starter)</td><td>$5.00</td><td><strong>$0.45</strong></td></tr>
-<tr><td>Product title, rating, price and total reviews on every row</td><td>No</td><td>Yes</td></tr>
+<tr><td>Product title, brand, rating, price and total reviews on every row</td><td>No</td><td>Yes</td></tr>
+<tr><td>Date filter, variant filter (<code>variantFilter</code>) and <code>excludeVine</code></td><td>Paid extra or missing</td><td>Included</td></tr>
+<tr><td>Per-ASIN diagnosis rows (<code>productRows: true</code>)</td><td>No</td><td>Yes</td></tr>
 <tr><td>Only new reviews since the last run</td><td>No</td><td>Yes</td></tr>
 <tr><td>Login or cookies needed</td><td>No</td><td>No</td></tr>
 </table>
@@ -38,9 +41,12 @@
 <pre>{
   "productUrls": [{ "url": "https://www.amazon.com/dp/B0D9VS4PV7" }],
   "maxReviews": 100,
-  "filterByRatings": ["critical"]
+  "filterByRatings": ["critical"],
+  "variantFilter": ["Black"],
+  "excludeVine": true,
+  "productRows": true
 }</pre>
-<p>Supported junglee fields: <code>productUrls</code>, <code>maxReviews</code>, <code>filterByRatings</code>, <code>reviewsFilterByKeywords</code>. You can also paste plain ASINs into <code>asins</code>.</p>
+<p>Supported junglee fields: <code>productUrls</code>, <code>maxReviews</code>, <code>filterByRatings</code>, <code>reviewsCutoffDate</code>, <code>reviewsFilterByKeywords</code>. You can also pass plain ASINs in <code>asins</code>.</p>
 
 <h2>Field mapping</h2>
 <table>
@@ -52,17 +58,18 @@
 <tr><td><code>isVerified</code></td><td><code>verified</code></td></tr>
 <tr><td><code>country</code></td><td><code>country</code></td></tr>
 <tr><td><code>productAsin</code></td><td><code>asin</code></td></tr>
+<tr><td><code>variant</code>, <code>reviewUrl</code></td><td><code>variant</code>, <code>reviewId</code>, <code>reviewUrl</code>, <code>helpfulVotes</code>, <code>vine</code></td></tr>
 <tr><td><code>totalCategoryRatings</code></td><td><code>productReviewsTotal</code></td></tr>
 <tr><td>(none)</td><td><code>productTitle</code>, <code>productBrand</code>, <code>productRating</code>, <code>productPrice</code>, <code>productAvailability</code></td></tr>
 </table>
 
 <h2>What is different</h2>
 <ul>
-<li>amazon.com only for now.</li>
-<li>Up to 100 reviews per product. Popular products usually return the 30 to 60 newest reviews.</li>
-<li>No review images, helpful votes, variant or reviewer profile link.</li>
+<li>amazon.com only.</li>
+<li>Up to 100 reviews per product per run. Use <code>onlyNewReviews: true</code> on a daily schedule to build ongoing history.</li>
+<li>Reviewer names and review images are never collected (GDPR-clean). <code>variant</code>, <code>helpfulVotes</code>, <code>vine</code> and <code>reviewId</code> are returned on product-page reviews and may be <code>null</code> on deeper pages.</li>
 </ul>
-<p>If you need one of these, email me at <a href="mailto:vnmskc@gmail.com"><strong>vnmskc@gmail.com</strong></a>.</p>
+<p>Need a custom feed or extra fields? Email <a href="mailto:vnmskc@gmail.com"><strong>vnmskc@gmail.com</strong></a>.</p>
 
 <p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/amazon-reviews-scraper">Try Amazon Reviews Scraper</a></p>
 </main>

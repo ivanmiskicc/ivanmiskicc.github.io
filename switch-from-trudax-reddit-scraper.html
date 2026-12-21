@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from trudax / apify Reddit Scraper ($0.90/1K posts, $0.30/1K comments)</title>
+<meta name="description" content="Move from trudax/reddit-scraper-lite or apify/reddit-scraper to miskic/reddit-scraper: drop-in input compatibility, $0.90/1K posts, $0.30/1K comments, single post URLs, bot/mod/flair filters and no login.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-trudax-reddit-scraper.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from trudax or apify Reddit Scraper</h1>
+<p>Keep your existing input names from <code>trudax/reddit-scraper-lite</code>, <code>automation-lab</code> or <code>harshmaur</code> — switch the Actor ID to <code>miskic/reddit-scraper</code> and run without Reddit API keys or proxies.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>trudax / apify</th><th>miskic/reddit-scraper</th></tr>
+<tr><td>Price per 1,000 posts (Starter)</td><td>$1.53 – $3.50</td><td><strong>$0.90</strong></td></tr>
+<tr><td>Price per 1,000 comments (Starter)</td><td>$1.53 – $3.50</td><td><strong>$0.30</strong></td></tr>
+<tr><td>Search inside one subreddit &amp; user profiles</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+<tr><td>Single post links (full comment threads)</td><td>Yes</td><td><strong>Yes ($0.30/1K comments)</strong></td></tr>
+<tr><td>Exclude bots/mods, flairs &amp; min score/comments filters</td><td>Missing</td><td><strong>Included (unmatched rows cost $0)</strong></td></tr>
+<tr><td>Only-new post monitoring</td><td>No</td><td><strong>Yes</strong></td></tr>
+</table>
+
+<h2>Drop-in input example</h2>
+<pre>{
+  "searches": ["web scraping"],
+  "searchSubreddit": "n8n",
+  "sort": "new",
+  "excludeAuthors": ["AutoModerator"],
+  "excludeFlairs": ["Announcement", "Megathread"],
+  "minScore": 5,
+  "includeComments": true,
+  "maxCommentsPerPost": 100
+}</pre>
+
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/reddit-scraper">Try Reddit Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

@@ -2,18 +2,18 @@
   "amazon-reviews-scraper": {
     "category": "reviews",
     "unit": "reviews",
-    "summary": "Amazon.com reviews with rating, text, date and verified purchase, plus product title, rating, price and total review count on every row.",
+    "summary": "Amazon.com reviews by URL, ASIN or keyword search: rating, text, date, verified purchase, variant, Vine flag, helpful votes, plus product details and per-ASIN diagnosis rows.",
     "outputs": [
       "rating",
       "title",
       "text",
       "date",
-      "country",
       "verified",
-      "product title",
-      "product rating",
-      "total reviews",
-      "price"
+      "variant",
+      "vine",
+      "helpful votes",
+      "product details",
+      "diagnosis rows"
     ],
     "icon": "icons/amazon-reviews.png",
     "replaces": [
@@ -23,53 +23,43 @@
       }
     ]
   },
-  "reddit-scraper": {
-    "category": "social media",
-    "unit": "posts",
-    "summary": "Reddit posts from searches and subreddits: title, text, author, score, comments, date, flair and link. Same input as the popular Reddit scrapers.",
-    "outputs": [
-      "title",
-      "text",
-      "author",
-      "subreddit",
-      "score",
-      "comments",
-      "date",
-      "flair",
-      "link"
-    ],
-    "icon": "icons/reddit-scraper.png",
-    "replaces": []
-  },
   "google-maps-scraper": {
     "category": "leads",
     "unit": "places",
-    "summary": "Google Maps places with phone, website, rating, review count, opening hours and coordinates. Same input as the leading Google Maps scraper.",
+    "summary": "Google Maps places by city or exact lat/lng radius: phone, website, rating, hours, agency filters, change tracking, plus optional website emails/WhatsApp/socials and Popular Times.",
     "outputs": [
       "name",
-      "category",
       "address",
       "phone",
       "website",
       "rating",
-      "reviews count",
-      "hours",
-      "coordinates"
+      "lat/lng radius",
+      "website emails",
+      "WhatsApp & socials",
+      "Popular Times",
+      "change tracking"
     ],
     "icon": "icons/google-maps-scraper.png",
-    "replaces": []
+    "replaces": [
+      {
+        "actor": "compass/crawler-google-places",
+        "page": "switch-from-compass-google-maps.html"
+      }
+    ]
   },
   "google-maps-reviews-scraper": {
     "category": "reviews",
     "unit": "reviews",
-    "summary": "Google Maps reviews by Place ID or place URL: rating, full text, date, likes and the owner's response.",
+    "summary": "Google Maps reviews by Place ID, short link or search link: rating, full text, translation, date, likes, owner responses, unanswered filter and per-place status rows.",
     "outputs": [
       "rating",
       "text",
+      "translated text",
       "date",
       "likes",
       "owner response",
-      "place"
+      "unanswered filter",
+      "place status rows"
     ],
     "icon": "icons/google-maps-reviews-scraper.png",
     "replaces": []
@@ -77,51 +67,43 @@
   "instagram-posts-scraper": {
     "category": "social media",
     "unit": "posts",
-    "summary": "Posts and reels of public Instagram profiles: caption, hashtags, likes, comments, plays, date and links.",
+    "summary": "All-in-one Instagram scraper for profiles, single posts/reels, hashtags, keyword reel search and location pages, plus optional Reel speech transcripts and profile stats with engagement rate.",
     "outputs": [
-      "type",
-      "caption",
+      "profiles & reels",
       "hashtags",
-      "likes",
-      "comments",
-      "plays",
-      "date",
-      "link"
+      "keyword reels",
+      "locations & FB place ID",
+      "coauthors",
+      "Reel transcripts",
+      "profile stats & ER%"
     ],
     "icon": "icons/instagram-posts-scraper.png",
-    "replaces": []
+    "replaces": [
+      {
+        "actor": "apify/instagram-scraper",
+        "page": "switch-from-apify-instagram-scraper.html"
+      }
+    ]
   },
-  "tiktok-scraper": {
+  "reddit-scraper": {
     "category": "social media",
-    "unit": "videos",
-    "summary": "TikTok videos from profiles, search terms and hashtags: plays, likes, comments, shares, saves, author and sound.",
+    "unit": "posts",
+    "summary": "Reddit posts and full comment threads from searches, searches inside one subreddit, subreddits, users and single post links, with author/bot, flair and score filters.",
     "outputs": [
-      "text",
-      "hashtags",
-      "plays",
-      "likes",
-      "comments",
-      "shares",
-      "saves",
-      "author"
+      "posts & comments",
+      "subreddit search",
+      "single post threads",
+      "user profiles",
+      "exclude bots/flairs",
+      "min score",
+      "only-new monitor"
     ],
-    "icon": "icons/tiktok-scraper.png",
-    "replaces": []
-  },
-  "youtube-scraper": {
-    "category": "social media",
-    "unit": "videos",
-    "summary": "YouTube videos and Shorts from search terms and channels: views, likes, comments, duration, publish date and channel.",
-    "outputs": [
-      "title",
-      "views",
-      "likes",
-      "comments",
-      "duration",
-      "published",
-      "channel"
-    ],
-    "icon": "icons/youtube-scraper.png",
-    "replaces": []
+    "icon": "icons/reddit-scraper.png",
+    "replaces": [
+      {
+        "actor": "trudax/reddit-scraper-lite",
+        "page": "switch-from-trudax-reddit-scraper.html"
+      }
+    ]
   }
 }

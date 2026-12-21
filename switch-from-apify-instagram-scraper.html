@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from apify Instagram Scraper ($0.44/1K all-in-one)</title>
+<meta name="description" content="Replace apify/instagram-scraper, instagram-hashtag-scraper, instagram-reel-scraper and instagram-profile-scraper with one $0.44/1K all-in-one Actor with Reel transcripts, locations and engagement rate.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-apify-instagram-scraper.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from apify Instagram Scrapers</h1>
+<p>Replace separate post, reel, hashtag, location and profile Actors with <code>miskic/instagram-posts-scraper</code> at <strong>$0.44 per 1,000 posts</strong> — no Instagram login or cookies needed.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>apify/instagram-*</th><th>miskic/instagram-posts-scraper</th></tr>
+<tr><td>Price per 1,000 posts (Starter)</td><td>$1.50 – $2.30</td><td><strong>$0.44</strong></td></tr>
+<tr><td>Profiles + single post/reel URLs + hashtags + keyword reels + locations</td><td>Split across 4–5 Actors</td><td><strong>All in 1 Actor</strong></td></tr>
+<tr><td>Reel speech-to-text transcripts with timestamps</td><td>Broken / missing</td><td><strong>Add-on ($6.50/1K spoken reels; $0 silent)</strong></td></tr>
+<tr><td>Profile stats + calculated <code>engagementRate</code> + <code>isProfessional</code></td><td>Separate Actor</td><td><strong>Add-on ($3.00/1K profiles)</strong></td></tr>
+<tr><td><code>ownerId</code>, <code>coauthors</code>, <code>locationId</code> &amp; <code>locationFacebookPlacesId</code></td><td>Partial</td><td><strong>Included</strong></td></tr>
+<tr><td>Only-new post monitoring</td><td>No</td><td><strong>Yes</strong></td></tr>
+</table>
+
+<h2>Drop-in input example</h2>
+<pre>{
+  "username": ["natgeo", "https://www.instagram.com/reel/DhDaORLA6g9/"],
+  "hashtags": ["skincare"],
+  "searchQueries": ["coffee recipe"],
+  "locations": ["103912118089363"],
+  "resultsLimit": 50,
+  "includeProfile": true,
+  "includeTranscript": true
+}</pre>
+
+<h2>Field mapping</h2>
+<table>
+<tr><th>apify field</th><th>miskic field</th></tr>
+<tr><td><code>likesCount</code></td><td><code>likes</code> (null when hidden)</td></tr>
+<tr><td><code>commentsCount</code></td><td><code>comments</code></td></tr>
+<tr><td><code>videoPlayCount</code></td><td><code>plays</code></td></tr>
+<tr><td><code>timestamp</code></td><td><code>takenAt</code></td></tr>
+<tr><td><code>displayUrl</code></td><td><code>imageUrl</code></td></tr>
+<tr><td><code>locationName</code></td><td><code>location</code> (+ <code>locationId</code>, <code>locationFacebookPlacesId</code>, <code>locationLat</code>, <code>locationLng</code>)</td></tr>
+</table>
+
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/instagram-posts-scraper">Try Instagram Posts Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>
