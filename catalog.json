@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:03:45.189Z",
+  "updatedAt": "2026-12-23T15:02:13.333Z",
   "count": 5,
   "items": [
     {
@@ -80,7 +80,12 @@
       "price": "$0.03 / 1,000 reviews",
       "icon": "icons/google-maps-reviews-scraper.png",
       "link": "https://apify.com/miskic/google-maps-reviews-scraper",
-      "replaces": [],
+      "replaces": [
+        {
+          "actor": "compass/Google-Maps-Reviews-Scraper",
+          "page": "switch-from-compass-google-maps-reviews.html"
+        }
+      ],
       "status": "live",
       "users30": 0,
       "rating": 0
@@ -106,6 +111,10 @@
         {
           "actor": "apify/instagram-scraper",
           "page": "switch-from-apify-instagram-scraper.html"
+        },
+        {
+          "actor": "apify/instagram-hashtag-scraper",
+          "page": "switch-from-instagram-hashtag-and-reel-transcript.html"
         }
       ],
       "status": "live",

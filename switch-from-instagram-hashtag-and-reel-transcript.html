@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Hashtag &amp; Reel Transcript Scraper Alternative ($0.44/1K vs $2.30–$14/1K)</title>
+<meta name="description" content="Replace apify/instagram-hashtag-scraper ($2.30/1K) and $9.50–$14/1K Instagram Reel transcript scrapers with one Actor: miskic/instagram-posts-scraper at $0.44/1K posts and $6.50/1K spoken Reel transcripts ($0 silent).">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-instagram-hashtag-and-reel-transcript.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Instagram Hashtag &amp; Reel Transcript Scraper Alternative</h1>
+<p>Replace <code>apify/instagram-hashtag-scraper</code> ($2.30/1K) and separate Instagram Reel transcription Actors ($9.50–$14.00/1K) with a single Actor: <code>miskic/instagram-posts-scraper</code> — <strong>$0.44 per 1,000 hashtag posts/reels</strong> and <strong>$6.50 per 1,000 spoken Reel transcripts</strong> ($0 for silent or music-only clips), no Instagram login or cookies required.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>apify/instagram-hashtag-scraper + transcript Actors</th><th>miskic/instagram-posts-scraper</th></tr>
+<tr><td>Hashtag posts &amp; reels (Starter)</td><td>$2.30 / 1,000</td><td><strong>$0.44 / 1,000 (5x cheaper)</strong></td></tr>
+<tr><td>Reel speech-to-text transcripts with timestamps</td><td>$9.50 – $14.00 / 1,000 (separate Actor)</td><td><strong>$6.50 / 1,000 spoken reels ($0 silent)</strong></td></tr>
+<tr><td>Reels-only hashtag mode (<code>resultsType: "reels"</code> or <code>hashtagMediaType: "reels"</code>)</td><td>Supported</td><td><strong>Drop-in compatible</strong></td></tr>
+<tr><td>Keyword Reels search (<code>keywordSearch: true</code> or <code>searchQueries</code>)</td><td>Limited / extra Actor</td><td><strong>Included in the same Actor</strong></td></tr>
+<tr><td>Instagram location pages &amp; profile stats + engagement rate</td><td>Separate Actors</td><td><strong>Included in the same Actor</strong></td></tr>
+<tr><td>Only-new monitoring (<code>onlyNew: true</code>)</td><td>No</td><td><strong>Yes (deduplicated per schedule)</strong></td></tr>
+</table>
+
+<h2>Drop-in input example: Hashtag Reels + Speech Transcripts</h2>
+<pre>{
+  "hashtags": ["skincare", "ugc"],
+  "resultsType": "reels",
+  "resultsLimit": 30,
+  "includeTranscript": true,
+  "onlyNew": true,
+  "monitorName": "skincare-hooks"
+}</pre>
+<p>Already calling <code>apify/instagram-hashtag-scraper</code>? Keep your <code>hashtags</code>, <code>resultsType</code> (<code>"posts"</code> or <code>"reels"</code>), <code>keywordSearch</code> and <code>resultsLimit</code> fields as they are — just swap the Actor ID to <code>miskic/instagram-posts-scraper</code>.</p>
+
+<h2>What each transcribed Reel returns</h2>
+<table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td><code>transcript</code></td><td>Full spoken text extracted from the Reel's audio track (<code>null</code> if silent/music-only, charged $0)</td></tr>
+<tr><td><code>transcriptSegments</code></td><td>Array of <code>{ start, end, text }</code> timestamped segments for hook analysis and subtitle workflows</td></tr>
+<tr><td><code>caption</code>, <code>hashtags</code>, <code>mentions</code></td><td>Post copy with parsed hashtag and mention arrays</td></tr>
+<tr><td><code>plays</code>, <code>likes</code>, <code>comments</code>, <code>videoDuration</code></td><td>Public engagement counters and duration in seconds</td></tr>
+<tr><td><code>ownerId</code>, <code>ownerUsername</code>, <code>coauthors</code></td><td>Creator identity and collaboration accounts</td></tr>
+</table>
+
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/instagram-posts-scraper">Try Instagram Reels, Hashtags &amp; Transcripts Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

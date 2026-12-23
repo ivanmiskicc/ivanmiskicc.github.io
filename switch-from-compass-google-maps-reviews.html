@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from compass Google Maps Reviews Scraper ($0.035/1K vs $0.45/1K)</title>
+<meta name="description" content="Move from compass/Google-Maps-Reviews-Scraper to miskic/google-maps-reviews-scraper: same input fields, $0.035/1K reviews (12x cheaper), owner response dates, unanswered filter, place status rows and only-new monitoring.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-compass-google-maps-reviews.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from compass Google Maps Reviews Scraper</h1>
+<p>Change the Actor ID from <code>compass/Google-Maps-Reviews-Scraper</code> to <code>miskic/google-maps-reviews-scraper</code> and keep your existing input JSON — <strong>$0.035 per 1,000 reviews</strong> on Starter (more than 12x cheaper than $0.45/1K), no Google API key or login needed.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>compass/Google-Maps-Reviews-Scraper</th><th>miskic/google-maps-reviews-scraper</th></tr>
+<tr><td>Price per 1,000 reviews (Starter)</td><td>$0.45</td><td><strong>$0.035</strong></td></tr>
+<tr><td>Owner response text + owner response date</td><td>Date reported empty in open issues</td><td><strong>Both included reliably</strong></td></tr>
+<tr><td>Filter unanswered reviews only (<code>ownerResponse: "unanswered"</code>)</td><td>No</td><td><strong>Yes (skipped reviews cost $0)</strong></td></tr>
+<tr><td>Per-place diagnosis rows (<code>placeRows: true</code>)</td><td>No</td><td><strong>Yes (<code>reviewsFound</code> / <code>noReviews</code> / <code>notFound</code>)</strong></td></tr>
+<tr><td>Short Share links (<code>maps.app.goo.gl</code>)</td><td>Not documented</td><td><strong>Supported</strong></td></tr>
+<tr><td>Keyword filter (<code>reviewsFilterString</code>) &amp; GDPR toggle (<code>personalData: false</code>)</td><td>Yes</td><td><strong>Drop-in compatible</strong></td></tr>
+<tr><td>Only-new incremental review monitoring (<code>onlyNew: true</code>)</td><td>No</td><td><strong>Yes</strong></td></tr>
+</table>
+
+<h2>Drop-in input example</h2>
+<pre>{
+  "startUrls": [{ "url": "https://www.google.com/maps/place/?q=place_id:ChIJgcoMJ87WZUcRj6sSuwWdU_s" }],
+  "maxReviews": 200,
+  "reviewsSort": "newest",
+  "reviewsStartDate": "30 days",
+  "ownerResponse": "unanswered",
+  "personalData": false,
+  "placeRows": true
+}</pre>
+<p>Existing Compass payloads with <code>startUrls</code>, <code>placeIds</code>, <code>maxReviews</code>, <code>reviewsSort</code>, <code>reviewsStartDate</code>, <code>reviewsFilterString</code>, <code>language</code> and <code>personalData</code> work without editing.</p>
+
+<h2>Field mapping</h2>
+<table>
+<tr><th>compass field</th><th>miskic field</th></tr>
+<tr><td><code>stars</code></td><td><code>rating</code></td></tr>
+<tr><td><code>publishedAtDate</code></td><td><code>publishedAt</code></td></tr>
+<tr><td><code>responseFromOwnerText</code></td><td><code>ownerResponse</code></td></tr>
+<tr><td><code>responseFromOwnerDate</code></td><td><code>ownerResponseDate</code></td></tr>
+<tr><td><code>name</code>, <code>reviewerUrl</code></td><td><code>reviewerName</code>, <code>reviewerUrl</code> (<code>null</code> when <code>personalData: false</code>)</td></tr>
+<tr><td><code>title</code>, <code>address</code></td><td><code>placeTitle</code>, <code>placeAddress</code></td></tr>
+</table>
+
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/google-maps-reviews-scraper">Try Google Maps Reviews Scraper ($0.035/1K)</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

@@ -24,7 +24,8 @@
    - URL: https://apify.com/miskic/google-maps-reviews-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/google-maps-reviews-scraper`
    - Price (Starter): $0.035 / 1,000 reviews (vs $0.45 market leader).
-   - Features: Place IDs, data IDs, Maps place links, short links (`maps.app.goo.gl`) and Maps search links, translated text, owner responses & dates, `ownerResponse: "unanswered"` filter, per-place diagnosis rows (`placeRows`), incremental `onlyNew` monitoring.
+   - Features: Place IDs, data IDs, Maps place links, short links (`maps.app.goo.gl`) and Maps search links, translated text, owner responses & dates, `ownerResponse: "unanswered"` filter, per-place diagnosis rows (`placeRows`), incremental `onlyNew` monitoring. Drop-in input compatible with `compass/Google-Maps-Reviews-Scraper`.
+   - Migration guide: https://ivanmiskicc.github.io/switch-from-compass-google-maps-reviews.html
 
 4. **Instagram Reels, Hashtags & Transcripts Scraper API** (`miskic/instagram-posts-scraper`)
    - URL: https://apify.com/miskic/instagram-posts-scraper
@@ -32,7 +33,7 @@
    - Price (Starter): $0.44 / 1,000 posts (vs $1.50–$2.30 market leaders); Reel transcripts add-on $6.50/1,000 spoken reels ($0 silent); Profile stats & engagement rate add-on $3.00/1,000 profiles.
    - Features: All-in-one public profiles, single post/reel links, hashtags (`hashtags`), keyword reel search (`searchQueries`), Instagram location pages (`locations`), coauthors, `ownerId`, `locationId`, `locationFacebookPlacesId`, Reel speech-to-text transcripts with timestamps, profile stats (`followersCount`, `isProfessional`, `fbid`, `hasWhatsAppLink`, `engagementRate`), `onlyNew` monitoring.
    - Examples & n8n workflow: https://github.com/ivanmiskicc/instagram-scraper-examples
-   - Migration guide: https://ivanmiskicc.github.io/switch-from-apify-instagram-scraper.html
+   - Migration guides: https://ivanmiskicc.github.io/switch-from-apify-instagram-scraper.html | https://ivanmiskicc.github.io/switch-from-instagram-hashtag-and-reel-transcript.html
 
 5. **Reddit Scraper API: Posts, Comments & Search** (`miskic/reddit-scraper`)
    - URL: https://apify.com/miskic/reddit-scraper

@@ -62,7 +62,12 @@
       "place status rows"
     ],
     "icon": "icons/google-maps-reviews-scraper.png",
-    "replaces": []
+    "replaces": [
+      {
+        "actor": "compass/Google-Maps-Reviews-Scraper",
+        "page": "switch-from-compass-google-maps-reviews.html"
+      }
+    ]
   },
   "instagram-posts-scraper": {
     "category": "social media",
@@ -82,6 +87,10 @@
       {
         "actor": "apify/instagram-scraper",
         "page": "switch-from-apify-instagram-scraper.html"
+      },
+      {
+        "actor": "apify/instagram-hashtag-scraper",
+        "page": "switch-from-instagram-hashtag-and-reel-transcript.html"
       }
     ]
   },
