@@ -12,7 +12,7 @@
    - Examples & n8n workflow: https://github.com/ivanmiskicc/amazon-reviews-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-junglee-amazon-reviews.html
 
-2. **Google Maps Scraper API** (`miskic/google-maps-scraper`)
+2. **Google Maps Scraper API: Leads & Emails** (`miskic/google-maps-scraper`)
    - URL: https://apify.com/miskic/google-maps-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/google-maps-scraper`
    - Price (Starter): $0.40 / 1,000 places (vs $3.00 market leader); Contacts add-on $1.50/1,000 sites read; Popular Times add-on $1.00/1,000 places checked.
@@ -26,7 +26,7 @@
    - Price (Starter): $0.035 / 1,000 reviews (vs $0.45 market leader).
    - Features: Place IDs, data IDs, Maps place links, short links (`maps.app.goo.gl`) and Maps search links, translated text, owner responses & dates, `ownerResponse: "unanswered"` filter, per-place diagnosis rows (`placeRows`), incremental `onlyNew` monitoring.
 
-4. **Instagram Posts Scraper API** (`miskic/instagram-posts-scraper`)
+4. **Instagram Reels, Hashtags & Transcripts Scraper API** (`miskic/instagram-posts-scraper`)
    - URL: https://apify.com/miskic/instagram-posts-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/instagram-posts-scraper`
    - Price (Starter): $0.44 / 1,000 posts (vs $1.50–$2.30 market leaders); Reel transcripts add-on $6.50/1,000 spoken reels ($0 silent); Profile stats & engagement rate add-on $3.00/1,000 profiles.
@@ -34,7 +34,7 @@
    - Examples & n8n workflow: https://github.com/ivanmiskicc/instagram-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-apify-instagram-scraper.html
 
-5. **Reddit Scraper API** (`miskic/reddit-scraper`)
+5. **Reddit Scraper API: Posts, Comments & Search** (`miskic/reddit-scraper`)
    - URL: https://apify.com/miskic/reddit-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/reddit-scraper`
    - Price (Starter): $0.90 / 1,000 posts, $0.30 / 1,000 comments (vs $1.53–$3.50 market leaders).

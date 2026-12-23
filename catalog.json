@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:33:17.002Z",
+  "updatedAt": "2026-12-23T11:03:45.189Z",
   "count": 5,
   "items": [
     {
@@ -29,7 +29,37 @@
         }
       ],
       "status": "live",
-      "users30": 3,
+      "users30": 2,
+      "rating": 0
+    },
+    {
+      "id": "google-maps-scraper",
+      "title": "Google Maps Scraper API: Leads & Emails",
+      "category": "leads",
+      "summary": "Google Maps places by city or exact lat/lng radius: phone, website, rating, hours, agency filters, change tracking, plus optional website emails/WhatsApp/socials and Popular Times.",
+      "outputs": [
+        "name",
+        "address",
+        "phone",
+        "website",
+        "rating",
+        "lat/lng radius",
+        "website emails",
+        "WhatsApp & socials",
+        "Popular Times",
+        "change tracking"
+      ],
+      "price": "$0.40 / 1,000 places",
+      "icon": "icons/google-maps-scraper.png",
+      "link": "https://apify.com/miskic/google-maps-scraper",
+      "replaces": [
+        {
+          "actor": "compass/crawler-google-places",
+          "page": "switch-from-compass-google-maps.html"
+        }
+      ],
+      "status": "live",
+      "users30": 1,
       "rating": 0
     },
     {
@@ -56,38 +86,8 @@
       "rating": 0
     },
     {
-      "id": "google-maps-scraper",
-      "title": "Google Maps Scraper API",
-      "category": "leads",
-      "summary": "Google Maps places by city or exact lat/lng radius: phone, website, rating, hours, agency filters, change tracking, plus optional website emails/WhatsApp/socials and Popular Times.",
-      "outputs": [
-        "name",
-        "address",
-        "phone",
-        "website",
-        "rating",
-        "lat/lng radius",
-        "website emails",
-        "WhatsApp & socials",
-        "Popular Times",
-        "change tracking"
-      ],
-      "price": "$0.40 / 1,000 places",
-      "icon": "icons/google-maps-scraper.png",
-      "link": "https://apify.com/miskic/google-maps-scraper",
-      "replaces": [
-        {
-          "actor": "compass/crawler-google-places",
-          "page": "switch-from-compass-google-maps.html"
-        }
-      ],
-      "status": "live",
-      "users30": 0,
-      "rating": 0
-    },
-    {
       "id": "instagram-posts-scraper",
-      "title": "Instagram Posts Scraper API",
+      "title": "Instagram Reels, Hashtags & Transcripts Scraper API",
       "category": "social media",
       "summary": "All-in-one Instagram scraper for profiles, single posts/reels, hashtags, keyword reel search and location pages, plus optional Reel speech transcripts and profile stats with engagement rate.",
       "outputs": [
@@ -114,7 +114,7 @@
     },
     {
       "id": "reddit-scraper",
-      "title": "Reddit Scraper API",
+      "title": "Reddit Scraper API: Posts, Comments & Search",
       "category": "social media",
       "summary": "Reddit posts and full comment threads from searches, searches inside one subreddit, subreddits, users and single post links, with author/bot, flair and score filters.",
       "outputs": [
