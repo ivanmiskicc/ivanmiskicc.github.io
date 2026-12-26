@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliable pytrends Alternative & Google Trends API ($0.60/1K, Zero 429)</title>
+<meta name="description" content="Replace broken pytrends scripts (HTTP 429) or expensive Google Trends actors with miskic/google-trends-scraper: interest over time, peak dates, momentum % change, independent or 5-term compare mode, and breakout alerts.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-pytrends-google-trends.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from pytrends or other Google Trends Scrapers</h1>
+<p><code>pytrends</code> is archived and routinely fails in production with HTTP <code>429 Too Many Requests</code> errors. Switch to <code>miskic/google-trends-scraper</code> for a reliable Python, REST, n8n, and MCP Google Trends API.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>pytrends / Top Google Trends Actors</th><th>miskic/google-trends-scraper</th></tr>
+<tr><td>Price per 1,000 keyword reports</td><td>$3.00 – $5.00 (or 429 blocks on pytrends)</td><td><strong>$0.60</strong> (+ $0.002/lookup, up to 5 terms/lookup in compare mode)</td></tr>
+<tr><td>Zero 429 rate limits, cookies or proxies</td><td>No</td><td><strong>Included</strong></td></tr>
+<tr><td>Built-in analytics (<code>peakDate</code>, <code>changePercent</code>, <code>trendDirection</code>)</td><td>Raw array only</td><td><strong>Included on every row</strong></td></tr>
+<tr><td>Independent 0–100 OR 5-term Compare mode</td><td>Manual batching</td><td><strong>One boolean toggle (<code>compareMode</code>)</strong></td></tr>
+<tr><td>Scheduled breakout alerts (<code>trackChanges</code>)</td><td>Missing</td><td><strong>Included</strong></td></tr>
+</table>
+
+<h2>Replace pytrends in 5 lines of Python</h2>
+<pre>from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("miskic/google-trends-scraper").call(run_input={
+    "searchTerms": ["ai agents", "n8n", "langchain"],
+    "geo": "US",
+    "timeRange": "past_12_months",
+    "compareMode": True,
+})
+for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(row["keyword"], row["average"], row["trendDirection"], row["changePercent"])</pre>
+<p>Drop-in compatible with <code>apify/google-trends-scraper</code> fields: <code>searchTerms</code>, <code>geo</code>, <code>timeRange</code>, <code>customTimeRange</code>, and <code>isMultiple</code>.</p>
+
+<p>Need custom keyword or market trend feeds? Email <a href="mailto:vnmskc@gmail.com"><strong>vnmskc@gmail.com</strong></a>.</p>
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/google-trends-scraper">Try Google Trends Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

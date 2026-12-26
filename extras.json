@@ -23,6 +23,90 @@
       }
     ]
   },
+  "google-shopping-scraper": {
+    "category": "e-commerce",
+    "unit": "products",
+    "summary": "Google Shopping scraper and price tracker: live prices, discounts, merchants, ratings, delivery, optional multi-seller offers with direct checkout URLs and scheduled price-drop diffs.",
+    "outputs": [
+      "price & currency",
+      "discounts & sales",
+      "merchant & rating",
+      "multi-seller offers",
+      "direct checkout URLs",
+      "EAN / barcode lookup",
+      "price change tracker"
+    ],
+    "icon": "icons/google-shopping-scraper.png",
+    "replaces": [
+      {
+        "actor": "automation-lab/google-shopping-scraper",
+        "page": "switch-from-google-shopping-scraper.html"
+      }
+    ]
+  },
+  "google-news-scraper": {
+    "category": "news",
+    "unit": "articles",
+    "summary": "Google News scraper & API for Python, n8n and AI agents: headlines, decoded direct publisher URLs included free, snippets, sources, timestamps, date/source filters and brand-mention monitoring.",
+    "outputs": [
+      "headline & snippet",
+      "decoded publisher URL",
+      "source & domain",
+      "ISO timestamp",
+      "date & timeframe filters",
+      "publisher allow/deny",
+      "brand monitor"
+    ],
+    "icon": "icons/google-news-scraper.png",
+    "replaces": [
+      {
+        "actor": "lhotanova/google-news-scraper",
+        "page": "switch-from-google-news-scraper.html"
+      }
+    ]
+  },
+  "telegram-channel-scraper": {
+    "category": "social media",
+    "unit": "messages",
+    "summary": "Public Telegram channel scraper (t.me/s/) without Telegram login or phone number: messages, numeric views, views/hour velocity, reactions, media URLs, link previews, forwards and new-post monitoring.",
+    "outputs": [
+      "messages & text",
+      "views & views/hour",
+      "reactions",
+      "channel stats",
+      "photos & videos",
+      "link previews",
+      "new-post & growth monitor"
+    ],
+    "icon": "icons/telegram-channel-scraper.png",
+    "replaces": [
+      {
+        "actor": "other Telegram scrapers",
+        "page": "switch-from-telegram-channel-scraper.html"
+      }
+    ]
+  },
+  "google-trends-scraper": {
+    "category": "seo",
+    "unit": "keywords",
+    "summary": "Reliable Google Trends API & pytrends alternative without HTTP 429 blocks: interest over time (0-100), peak date, momentum % change, rising/falling signal, 5-term compare mode and breakout alerts.",
+    "outputs": [
+      "interest over time",
+      "average & peak date",
+      "momentum % change",
+      "rising/falling signal",
+      "independent or compare mode",
+      "web / news / shopping",
+      "breakout monitor"
+    ],
+    "icon": "icons/google-trends-scraper.png",
+    "replaces": [
+      {
+        "actor": "pytrends & apify/google-trends-scraper",
+        "page": "switch-from-pytrends-google-trends.html"
+      }
+    ]
+  },
   "google-maps-scraper": {
     "category": "leads",
     "unit": "places",
@@ -44,74 +128,6 @@
       {
         "actor": "compass/crawler-google-places",
         "page": "switch-from-compass-google-maps.html"
-      }
-    ]
-  },
-  "google-maps-reviews-scraper": {
-    "category": "reviews",
-    "unit": "reviews",
-    "summary": "Google Maps reviews by Place ID, short link or search link: rating, full text, translation, date, likes, owner responses, unanswered filter and per-place status rows.",
-    "outputs": [
-      "rating",
-      "text",
-      "translated text",
-      "date",
-      "likes",
-      "owner response",
-      "unanswered filter",
-      "place status rows"
-    ],
-    "icon": "icons/google-maps-reviews-scraper.png",
-    "replaces": [
-      {
-        "actor": "compass/Google-Maps-Reviews-Scraper",
-        "page": "switch-from-compass-google-maps-reviews.html"
-      }
-    ]
-  },
-  "instagram-posts-scraper": {
-    "category": "social media",
-    "unit": "posts",
-    "summary": "All-in-one Instagram scraper for profiles, single posts/reels, hashtags, keyword reel search and location pages, plus optional Reel speech transcripts and profile stats with engagement rate.",
-    "outputs": [
-      "profiles & reels",
-      "hashtags",
-      "keyword reels",
-      "locations & FB place ID",
-      "coauthors",
-      "Reel transcripts",
-      "profile stats & ER%"
-    ],
-    "icon": "icons/instagram-posts-scraper.png",
-    "replaces": [
-      {
-        "actor": "apify/instagram-scraper",
-        "page": "switch-from-apify-instagram-scraper.html"
-      },
-      {
-        "actor": "apify/instagram-hashtag-scraper",
-        "page": "switch-from-instagram-hashtag-and-reel-transcript.html"
-      }
-    ]
-  },
-  "reddit-scraper": {
-    "category": "social media",
-    "unit": "posts",
-    "summary": "Reddit posts and full comment threads from searches, searches inside one subreddit, subreddits, users and single post links, with author/bot, flair and score filters.",
-    "outputs": [
-      "posts & comments",
-      "subreddit search",
-      "single post threads",
-      "user profiles",
-      "exclude bots/flairs",
-      "min score",
-      "only-new monitor"
-    ],
-    "icon": "icons/reddit-scraper.png",
-    "replaces": [
-      {
-        "actor": "trudax/reddit-scraper-lite",
-        "page": "switch-from-trudax-reddit-scraper.html"
       }
     ]
   }

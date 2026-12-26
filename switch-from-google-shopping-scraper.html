@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching to Google Shopping Scraper API & Price Tracker ($0.35/1K)</title>
+<meta name="description" content="Move from automation-lab or epctex Google Shopping scrapers to miskic/google-shopping-scraper: $0.35/1K products, built-in price change tracker, multi-seller offers with direct checkout URLs and dual-route failover.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-google-shopping-scraper.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from other Google Shopping Scrapers</h1>
+<p>Keep your existing input fields. Change the Actor ID from <code>automation-lab/google-shopping-scraper</code> or <code>epctex/google-shopping-scraper</code> to <code>miskic/google-shopping-scraper</code> and run.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>Top Google Shopping Actors</th><th>miskic/google-shopping-scraper</th></tr>
+<tr><td>Price per 1,000 products (Starter)</td><td>$1.50 – $5.00</td><td><strong>$0.35</strong></td></tr>
+<tr><td>Competing seller offers + direct checkout URLs (<code>includeSellers</code>)</td><td>$5.00 – $10.00/1K or missing</td><td>Optional add-on (<strong>$1.50/1K</strong>)</td></tr>
+<tr><td>Built-in price tracker (<code>onlyPriceChanges</code> + before/after diff)</td><td>No</td><td><strong>Included</strong></td></tr>
+<tr><td>Combined price, sale, shipping &amp; rating filters</td><td>Extra charge or upstream errors</td><td><strong>Included</strong> ($0 filtered rows)</td></tr>
+<tr><td>Automatic dual-route failover</td><td>Single route</td><td><strong>Included</strong></td></tr>
+</table>
+
+<h2>Your input works as is</h2>
+<pre>{
+  "queries": ["wireless headphones", "sony wh-1000xm5"],
+  "country": "us",
+  "maxResults": 80,
+  "maxPrice": 350,
+  "minRating": 4.2,
+  "onlyPriceChanges": true,
+  "monitorName": "headphones-us-daily"
+}</pre>
+<p>Drop-in compatible fields: <code>queries</code>, <code>startUrls</code>, <code>country</code>, <code>countryCode</code>, <code>language</code>, <code>location</code>, <code>maxResults</code>, <code>maxItemsPerQuery</code>, <code>maxItems</code>, <code>minPrice</code>, <code>maxPrice</code>, <code>sortBy</code>, <code>onSale</code>, <code>freeShipping</code>, <code>includeSellers</code>, and <code>includeComparisonPrices</code>.</p>
+
+<h2>Key output fields</h2>
+<table>
+<tr><th>Field</th><th>What you get</th></tr>
+<tr><td><code>productId</code>, <code>gpcid</code></td><td>Stable product &amp; Google Shopping cluster IDs</td></tr>
+<tr><td><code>price</code>, <code>priceValue</code>, <code>currency</code></td><td>Display price, numeric value and ISO currency code</td></tr>
+<tr><td><code>originalPrice</code>, <code>discount</code>, <code>onSale</code></td><td>Strikethrough price, discount badge and boolean sale flag</td></tr>
+<tr><td><code>merchant</code>, <code>rating</code>, <code>reviewsCount</code>, <code>delivery</code></td><td>Storefront name, rating, review count and shipping note</td></tr>
+<tr><td><code>sellerCount</code>, <code>lowestSellerPrice</code>, <code>sellers</code></td><td>All competing merchants with direct checkout URLs when <code>includeSellers: true</code></td></tr>
+<tr><td><code>changeType</code>, <code>changedFields</code>, <code>changes</code></td><td>Exact <code>before</code>/<code>after</code> diffs when <code>onlyPriceChanges: true</code></td></tr>
+</table>
+
+<p>Need a custom ecommerce price feed? Email <a href="mailto:vnmskc@gmail.com"><strong>vnmskc@gmail.com</strong></a>.</p>
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/google-shopping-scraper">Try Google Shopping Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

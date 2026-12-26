@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching to Telegram Channel Scraper API ($0.15/1K, No Login)</title>
+<meta name="description" content="Scrape public Telegram channels (t.me/s/) with miskic/telegram-channel-scraper: $0.15/1K messages, no Telegram login or phone number, numeric views, viewsPerHour velocity, reactions and scheduled monitoring.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-telegram-channel-scraper.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from other Telegram Channel Scrapers</h1>
+<p>Keep your list of public channel handles or <code>t.me/s/</code> URLs. Switch to <code>miskic/telegram-channel-scraper</code> with zero Telegram login, API hash, or phone number setup.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>Top Telegram Scrapers</th><th>miskic/telegram-channel-scraper</th></tr>
+<tr><td>Price per 1,000 messages (Starter)</td><td>$0.50 – $1.50</td><td><strong>$0.15</strong></td></tr>
+<tr><td>No Telegram login, phone number, or MTProto session</td><td>Often requires session/cookies</td><td><strong>Zero login</strong> (public <code>t.me/s/</code>)</td></tr>
+<tr><td>Numeric <code>viewsCount</code> + velocity <code>viewsPerHour</code></td><td>Raw string only (<code>"1.6M"</code>)</td><td><strong>Included</strong></td></tr>
+<tr><td>New-post &amp; views-growth monitor (<code>onlyNew</code> / <code>trackChanges</code>)</td><td>Missing</td><td><strong>Included</strong></td></tr>
+<tr><td>Date cutoff early stop (<code>lastNDays</code> / <code>afterDate</code>)</td><td>Post-filtered</td><td><strong>Stops pagination cleanly</strong></td></tr>
+</table>
+
+<h2>Your input works as is</h2>
+<pre>{
+  "channels": ["durov", "https://t.me/s/telegram"],
+  "maxMessages": 100,
+  "lastNDays": 7,
+  "minViews": 5000,
+  "excludeForwarded": true,
+  "onlyNew": true,
+  "monitorName": "tech-channels-hourly"
+}</pre>
+<p>Drop-in compatible fields: <code>channels</code>, <code>channelUrls</code>, <code>usernames</code>, <code>startUrls</code>, <code>maxMessages</code>, <code>maxPosts</code>, and <code>maxItems</code>.</p>
+
+<h2>Scope &amp; compliance</h2>
+<ul>
+<li>Reads <strong>public Telegram channels only</strong> (channels with public <code>t.me/s/&lt;username&gt;</code> web preview enabled).</li>
+<li>Does not log in to Telegram and cannot access private groups, invite-only links (<code>t.me/+...</code>), direct messages, or member lists.</li>
+</ul>
+<p>Need a custom public data feed? Email <a href="mailto:vnmskc@gmail.com"><strong>vnmskc@gmail.com</strong></a>.</p>
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/telegram-channel-scraper">Try Telegram Channel Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>

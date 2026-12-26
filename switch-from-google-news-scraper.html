@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching to Google News Scraper API with Free Decoded URLs ($0.25/1K)</title>
+<meta name="description" content="Move from lhotanova/google-news-scraper or fragile RSS scrapers to miskic/google-news-scraper: $0.25/1K articles, decoded direct publisher URLs included free, 3-route failover and scheduled brand monitoring.">
+<link rel="canonical" href="https://ivanmiskicc.github.io/switch-from-google-news-scraper.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="index.html"><img src="mark.svg" alt="" width="30" height="30">Ivan Miškić</a>
+  <div class="links">
+    <a href="index.html#scrapers">Scrapers</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#custom">Custom builds</a>
+    <a href="resume.html">Resume</a>
+  </div>
+  <div class="right"><a class="btn small" href="https://apify.com/miskic">Apify profile</a></div>
+</div></nav>
+<main class="page">
+<a class="back" href="index.html">← All scrapers</a>
+<div class="label" style="margin-top:28px">Migration guide</div>
+<h1>Switching from other Google News Scrapers</h1>
+<p>Keep your existing input fields. Change the Actor ID from <code>lhotanova/google-news-scraper</code> or <code>data_xplorer/google-news-scraper-fast</code> to <code>miskic/google-news-scraper</code> and run.</p>
+
+<h2>Why switch</h2>
+<table>
+<tr><th></th><th>lhotanova / other Google News Actors</th><th>miskic/google-news-scraper</th></tr>
+<tr><td>Price per 1,000 articles (Starter)</td><td>$0.50 – $5.00</td><td><strong>$0.25</strong></td></tr>
+<tr><td>Decoded direct publisher URLs</td><td>+$1.00/1K surcharge or raw <code>news.google.com</code> links</td><td><strong>Included ($0 extra)</strong></td></tr>
+<tr><td>3-route failover (no 429/503 crashes)</td><td>Single RSS feed</td><td><strong>Included</strong></td></tr>
+<tr><td>Brand-mention monitor (<code>onlyNew</code>)</td><td>No</td><td><strong>Included</strong></td></tr>
+<tr><td>Publisher allow/deny &amp; date filters</td><td>Date only</td><td><strong>Included</strong> ($0 filtered rows)</td></tr>
+</table>
+
+<h2>Your input works as is</h2>
+<pre>{
+  "queries": ["artificial intelligence", "\"Your Brand\""],
+  "country": "us",
+  "language": "en",
+  "timeframe": "24h",
+  "maxArticles": 50,
+  "excludeSources": ["PR Newswire"],
+  "onlyNew": true,
+  "monitorName": "brand-news-daily"
+}</pre>
+<p>Drop-in compatible fields: <code>queries</code>, <code>keywords</code>, <code>query</code>, <code>country</code>, <code>language</code>, <code>region_language</code>, <code>maxArticles</code>, <code>maxItems</code>, <code>timeframe</code>, <code>dateFrom</code>, and <code>dateTo</code>.</p>
+
+<h2>Python quickstart</h2>
+<pre>from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("miskic/google-news-scraper").call(run_input={
+    "queries": ["openai"], "country": "us", "timeframe": "7d", "maxArticles": 25
+})
+for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(row["publishedAt"], row["source"], row["title"], row["url"])</pre>
+
+<p>Need a custom news feed? Email <a href="mailto:vnmskc@gmail.com"><strong>vnmskc@gmail.com</strong></a>.</p>
+<p style="margin-top:36px"><a class="btn primary" href="https://apify.com/miskic/google-news-scraper">Try Google News Scraper</a></p>
+</main>
+<footer><div class="wrap"><span class="sp">© 2026 Ivan Miškić</span><a href="https://apify.com/miskic">Apify</a><a href="https://www.linkedin.com/in/ivan-miskic">LinkedIn</a><a href="resume.html">Resume</a></div></footer>
+</body>
+</html>
