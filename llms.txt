@@ -16,15 +16,15 @@
    - URL: https://apify.com/miskic/google-shopping-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/google-shopping-scraper`
    - Price (Starter): $0.35 / 1,000 products (vs $1.50–$5.00 market leaders), $0.001/search; optional competing sellers & direct checkout URLs add-on (`includeSellers`) $1.50/1,000 enriched products.
-   - Features: Live Google Shopping product prices, discounts, merchants, ratings, reviews, delivery, EAN/GTIN barcode lookups, country & city localization, built-in price change tracker (`onlyPriceChanges` with before/after diffs), combined price/sale/shipping/rating filters ($0 filtered rows), dual-route failover. Drop-in input compatible with `automation-lab/google-shopping-scraper` and `epctex/google-shopping-scraper`.
+   - Features: Live Google Shopping product prices, discounts, merchants, ratings, reviews, delivery, EAN/GTIN barcode lookups, country & city localization, built-in price change tracker (`onlyPriceChanges` + `minChangePercent` threshold with before/after diffs), combined price/sale/freeShipping/freeReturns/rating/`stores` allowlist/`excludeMerchants` filters ($0 filtered rows), dual-route failover. Drop-in input compatible with `automation-lab/google-shopping-scraper`, `epctex/google-shopping-scraper`, `memo23/google-shopping-scraper`, and `burbn/google-shopping-scraper`.
    - Examples & n8n workflow: https://github.com/ivanmiskicc/google-shopping-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-google-shopping-scraper.html
 
 3. **Google News Scraper API (Python & n8n)** (`miskic/google-news-scraper`)
    - URL: https://apify.com/miskic/google-news-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/google-news-scraper`
-   - Price (Starter): $0.25 / 1,000 articles (vs $2.00–$5.00 market leaders), $0.001/search. Decoded direct publisher URLs included free ($0 extra).
-   - Features: Headlines, decoded direct publisher URLs, normalized `sourceDomain`, snippets, ISO timestamps, timeframe (`1h`, `24h`, `7d`, `30d`, `1y`) & `dateFrom`/`dateTo` filters, `includeSources`/`excludeSources`, scheduled brand-mention monitor (`onlyNew`), 3-route failover with zero 429 errors. Drop-in input compatible with `lhotanova/google-news-scraper` and `data_xplorer/google-news-scraper-fast`.
+   - Price (Starter): $0.25 / 1,000 articles (vs $2.00–$5.00 market leaders), $0.001/search. Decoded direct publisher URLs included free ($0 extra). Optional full article Markdown text add-on (`extractFullText`) $1.00/1,000 extracted articles ($0 when blocked/paywalled).
+   - Features: Keyword & category `topics` (`TECHNOLOGY`, `BUSINESS`, `FINANCE`, `WORLD`, `SPORTS`, `SCIENCE`, `HEALTH`, `AI`), precision search operators (`exactPhrase`, `excludeTerms`, `inTitleOnly`), decoded direct publisher URLs, normalized `sourceDomain`, snippets, ISO timestamps, optional full article Markdown (`fullText`, `fullTextWordCount`, `author`), timeframe (`1h`, `24h`, `7d`, `30d`, `1y`) & `dateFrom`/`dateTo` filters, `includeSources`/`excludeSources`, scheduled brand-mention monitor (`onlyNew`), 3-route failover with zero 429 errors. Drop-in input compatible with `lhotanova/google-news-scraper`, `data_xplorer/google-news-scraper-fast`, and `automation-lab/google-news-scraper`.
    - Examples & n8n workflow: https://github.com/ivanmiskicc/google-news-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-google-news-scraper.html
 
@@ -32,7 +32,7 @@
    - URL: https://apify.com/miskic/telegram-channel-scraper
    - MCP: `https://mcp.apify.com?tools=miskic/telegram-channel-scraper`
    - Price (Starter): $0.15 / 1,000 messages (vs $0.50–$1.50 market leaders), $0.001/channel.
-   - Features: Public `t.me/s/` channels only (no Telegram login, phone number or API hash), numeric `viewsCount`, velocity metric `viewsPerHour`, reactions, channel subscriber stats, photo/video URLs, link previews, forwards, keyword/date/minViews filters with early cutoff stop, scheduled `onlyNew` and `trackChanges` monitoring.
+   - Features: Public `t.me/s/` channels only (no Telegram login, phone number or API hash), numeric `viewsCount`, velocity metric `viewsPerHour`, reactions, channel subscriber stats, photo/video URLs, link previews, forwards, built-in entity extraction (`emails`, `urls`, `hashtags`, `@mentions` & linked channels included free), `keywords`/`excludeKeywords`/`mediaTypes`/`minViews`/`minReactions`/`afterMessageId`/date filters with early cutoff stop, scheduled `onlyNew` and `trackChanges` monitoring. Drop-in compatible with `automation-lab/telegram-scraper`, `tri_angle/telegram-scraper`, and `khadinakbar/telegram-channel-scraper`.
    - Examples & n8n workflow: https://github.com/ivanmiskicc/telegram-channel-scraper-examples
    - Migration guide: https://ivanmiskicc.github.io/switch-from-telegram-channel-scraper.html
 

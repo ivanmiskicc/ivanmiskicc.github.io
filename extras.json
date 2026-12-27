@@ -26,11 +26,11 @@
   "google-shopping-scraper": {
     "category": "e-commerce",
     "unit": "products",
-    "summary": "Google Shopping scraper and price tracker: live prices, discounts, merchants, ratings, delivery, optional multi-seller offers with direct checkout URLs and scheduled price-drop diffs.",
+    "summary": "Google Shopping scraper and price tracker: live prices, discounts, merchants, stores allowlist, free returns, optional multi-seller offers with direct checkout URLs and scheduled price-drop diffs (minChangePercent).",
     "outputs": [
       "price & currency",
       "discounts & sales",
-      "merchant & rating",
+      "stores & free returns",
       "multi-seller offers",
       "direct checkout URLs",
       "EAN / barcode lookup",
@@ -47,14 +47,14 @@
   "google-news-scraper": {
     "category": "news",
     "unit": "articles",
-    "summary": "Google News scraper & API for Python, n8n and AI agents: headlines, decoded direct publisher URLs included free, snippets, sources, timestamps, date/source filters and brand-mention monitoring.",
+    "summary": "Google News scraper & API for Python, n8n and AI agents: keywords & topics, decoded direct publisher URLs included free, precision operators, optional full-article Markdown text, date/source filters and brand monitoring.",
     "outputs": [
-      "headline & snippet",
+      "keywords & topics",
       "decoded publisher URL",
+      "optional full text",
       "source & domain",
       "ISO timestamp",
-      "date & timeframe filters",
-      "publisher allow/deny",
+      "date & operator filters",
       "brand monitor"
     ],
     "icon": "icons/google-news-scraper.png",
@@ -68,14 +68,14 @@
   "telegram-channel-scraper": {
     "category": "social media",
     "unit": "messages",
-    "summary": "Public Telegram channel scraper (t.me/s/) without Telegram login or phone number: messages, numeric views, views/hour velocity, reactions, media URLs, link previews, forwards and new-post monitoring.",
+    "summary": "Public Telegram channel scraper (t.me/s/) without login: messages, numeric views, views/hour, reactions, extracted emails/URLs/hashtags/@mentions, media/keyword filters and scheduled monitoring.",
     "outputs": [
       "messages & text",
       "views & views/hour",
       "reactions",
-      "channel stats",
-      "photos & videos",
-      "link previews",
+      "emails & @mentions",
+      "hashtags & URLs",
+      "media & link previews",
       "new-post & growth monitor"
     ],
     "icon": "icons/telegram-channel-scraper.png",
